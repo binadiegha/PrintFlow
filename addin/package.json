@@ -1,0 +1,32 @@
+{
+  "name": "printflow-addin",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "start": "office-addin-debugging start manifest.xml desktop --app excel",
+    "stop": "office-addin-debugging stop manifest.xml",
+    "validate": "office-addin-manifest validate manifest.xml",
+    "certs": "office-addin-dev-certs install"
+  },
+  "dependencies": {
+    "bwip-js": "4.5.1",
+    "konva": "9.3.16",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-konva": "18.2.10"
+  },
+  "devDependencies": {
+    "@types/office-js": "1.0.440",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "office-addin-debugging": "5.1.6",
+    "office-addin-dev-certs": "1.13.5",
+    "office-addin-manifest": "1.13.6",
+    "typescript": "5.6.3",
+    "vite": "5.4.11"
+  }
+}

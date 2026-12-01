@@ -1,0 +1,189 @@
+{
+  "id": "773224a7-0b7",
+  "name": "Product Label (GS1)",
+  "widthMm": 100,
+  "heightMm": 60,
+  "elements": [
+    {
+      "id": "ecb6968f-117",
+      "type": "image",
+      "name": "Logo",
+      "x": 5,
+      "y": 5,
+      "width": 12,
+      "height": 12,
+      "rotation": 0,
+      "keepAspect": true,
+      "src": "data:image/svg\u002Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI\u002BPHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNNTAgMTAgTDY4IDM0IEg1OCBMNzQgNTQgSDYwIEw3OCA3NCBIMjIgTDQwIDU0IEgyNiBMNDIgMzQgSDMyIFoiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI0NiIgeT0iNzQiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiNmZmYiLz48dGV4dCB4PSI1MCIgeT0iOTUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjEiPkwmYW1wO1A8L3RleHQ\u002BPC9zdmc\u002B",
+      "threshold": 128
+    },
+    {
+      "id": "fbe3baa9-1ed",
+      "type": "text",
+      "name": "Product",
+      "x": 20,
+      "y": 5,
+      "width": 75,
+      "height": 6,
+      "rotation": 0,
+      "keepAspect": false,
+      "source": {
+        "kind": "linked",
+        "ref": "Shipments[Product]"
+      },
+      "prefix": "",
+      "fontFamily": "Arial",
+      "fontSize": 12,
+      "color": "#000000",
+      "bold": true,
+      "italic": false,
+      "underline": false,
+      "strikethrough": false,
+      "align": "left",
+      "lineSpacing": 0,
+      "charSpacing": 0,
+      "wrap": false
+    },
+    {
+      "id": "18f9c6a2-493",
+      "type": "text",
+      "name": "SKU",
+      "x": 20,
+      "y": 12,
+      "width": 40,
+      "height": 5,
+      "rotation": 0,
+      "keepAspect": false,
+      "source": {
+        "kind": "linked",
+        "ref": "Shipments[SKU]"
+      },
+      "prefix": "SKU: ",
+      "fontFamily": "Arial",
+      "fontSize": 9,
+      "color": "#000000",
+      "bold": false,
+      "italic": false,
+      "underline": false,
+      "strikethrough": false,
+      "align": "left",
+      "lineSpacing": 0,
+      "charSpacing": 0,
+      "wrap": false
+    },
+    {
+      "id": "fd47a0ec-ec6",
+      "type": "text",
+      "name": "Batch",
+      "x": 5,
+      "y": 20,
+      "width": 45,
+      "height": 5,
+      "rotation": 0,
+      "keepAspect": false,
+      "source": {
+        "kind": "linked",
+        "ref": "Shipments[Batch]"
+      },
+      "prefix": "BATCH  ",
+      "fontFamily": "Arial",
+      "fontSize": 9,
+      "color": "#000000",
+      "bold": true,
+      "italic": false,
+      "underline": false,
+      "strikethrough": false,
+      "align": "left",
+      "lineSpacing": 0,
+      "charSpacing": 0,
+      "wrap": false
+    },
+    {
+      "id": "b25bb444-7e8",
+      "type": "text",
+      "name": "Best before",
+      "x": 52,
+      "y": 20,
+      "width": 43,
+      "height": 5,
+      "rotation": 0,
+      "keepAspect": false,
+      "source": {
+        "kind": "date",
+        "format": "dd/MM/yyyy",
+        "offsetDays": 365
+      },
+      "prefix": "BEST BEFORE  ",
+      "fontFamily": "Arial",
+      "fontSize": 9,
+      "color": "#000000",
+      "bold": true,
+      "italic": false,
+      "underline": false,
+      "strikethrough": false,
+      "align": "left",
+      "lineSpacing": 0,
+      "charSpacing": 0,
+      "wrap": false
+    },
+    {
+      "id": "bf8dcf24-5ba",
+      "type": "barcode",
+      "name": "GS1-128",
+      "x": 5,
+      "y": 28,
+      "width": 90,
+      "height": 27,
+      "rotation": 0,
+      "keepAspect": false,
+      "source": {
+        "kind": "fixed",
+        "value": ""
+      },
+      "symbology": "gs1-128",
+      "ais": [
+        {
+          "id": "9c91e38d-e8f",
+          "ai": "01",
+          "source": {
+            "kind": "linked",
+            "ref": "Shipments[GTIN]"
+          },
+          "prefix": "",
+          "autoCheckDigit": true
+        },
+        {
+          "id": "66199fda-59b",
+          "ai": "17",
+          "source": {
+            "kind": "date",
+            "format": "yyMMdd",
+            "offsetDays": 365
+          },
+          "prefix": "",
+          "autoCheckDigit": true
+        },
+        {
+          "id": "52fc7341-c99",
+          "ai": "10",
+          "source": {
+            "kind": "linked",
+            "ref": "Shipments[Batch]"
+          },
+          "prefix": "",
+          "autoCheckDigit": true
+        }
+      ],
+      "dlDomain": "https://id.gs1.org",
+      "showText": true,
+      "color": "#000000"
+    }
+  ],
+  "options": {
+    "saveNlbl": true,
+    "saveLogs": true
+  },
+  "dpi": 203,
+  "createdAt": "2026-11-30T09:00:00.000Z",
+  "updatedAt": "2026-11-30T09:00:00.000Z"
+}

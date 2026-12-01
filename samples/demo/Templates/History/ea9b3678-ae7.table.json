@@ -1,0 +1,60 @@
+{
+  "id": "ea9b3678-ae7",
+  "name": "Outbound shipments",
+  "columns": [
+    {
+      "id": "f5cc71fb-28a",
+      "name": "Printed at",
+      "kind": "printedAt"
+    },
+    {
+      "id": "b0c17ac6-a0e",
+      "name": "Order No",
+      "kind": "data"
+    },
+    {
+      "id": "2339656f-d63",
+      "name": "Customer",
+      "kind": "data"
+    },
+    {
+      "id": "783d8938-626",
+      "name": "Tracking No",
+      "kind": "data"
+    },
+    {
+      "id": "2edfa24e-058",
+      "name": "Template",
+      "kind": "template"
+    },
+    {
+      "id": "0b7208b0-328",
+      "name": "Printer",
+      "kind": "printer"
+    },
+    {
+      "id": "01310f00-6cd",
+      "name": "Copies",
+      "kind": "copies"
+    },
+    {
+      "id": "a2a247f4-508",
+      "name": "Windows user",
+      "kind": "user"
+    },
+    {
+      "id": "c1390d69-1e8",
+      "name": "Reprint",
+      "kind": "reprint"
+    }
+  ],
+  "saveExcelFile": true,
+  "excelFile": "",
+  "appendToExcel": false,
+  "excelSheet": "",
+  "excelTable": "",
+  "createdAt": "2026-11-30 23:55:13",
+  "recordCount": 0,
+  "lastPrintedAt": null,
+  "excelFilePath": null
+}

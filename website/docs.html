@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrintFlow Docs</title>
+  <meta name="description" content="PrintFlow reference: editor tools and shortcuts, data sources, barcode types, printing, printed labels, history, files, ZebraDesigner export and building from source.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/style.css?v=10">
+  <script>try { var t = localStorage.getItem("pf-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="">PrintFlow</a>
+    <button class="icon-button menu-toggle" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav class="nav">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#screenshots">Screenshots</a>
+      <a href="guide.html">Guide</a>
+      <a href="docs.html" aria-current="page">Docs</a>
+      <a href="#" data-link="repo">GitHub</a>
+      <button class="icon-button" data-theme-toggle aria-label="Switch light or dark theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn accent" href="index.html#download">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">Docs</span>
+    <h1>Reference</h1>
+    <p>Every tool, option and file in PrintFlow. New to it? Start with the <a href="guide.html">guide</a>.</p>
+  </div>
+</div>
+
+<div class="wrap docs">
+  <aside class="toc">
+    <details open>
+      <summary>Contents</summary>
+      <h4>Using PrintFlow</h4>
+      <a href="#screens">Screens &amp; menu</a>
+      <a href="#tools">Editor tools</a>
+      <a href="#shortcuts">Keyboard shortcuts</a>
+      <a href="#selecting">Selecting, aligning, grouping</a>
+      <a href="#sources">Data sources</a>
+      <a href="#barcode-types">Barcode types</a>
+      <h4>Output</h4>
+      <a href="#printing">Printing</a>
+      <a href="#printed-labels">Printed labels</a>
+      <a href="#history">History</a>
+      <a href="#nlbl">ZebraDesigner (.nlbl)</a>
+      <h4>Setup</h4>
+      <a href="#files">Files &amp; folders</a>
+      <a href="#installer">What the installer does</a>
+      <a href="#tray">Tray app</a>
+      <a href="#build">Build from source</a>
+    </details>
+  </aside>
+
+  <article class="prose">
+    <section id="screens">
+      <h2>Screens &amp; menu</h2>
+      <p>PrintFlow opens on <b>Templates</b>, a searchable list of your labels. From there you create a template (title, size, <i>Save .nlbl template</i>, <i>Save log files</i>) and open it in the <b>Editor</b>.</p>
+      <p>The <b>☰</b> menu has Templates, New template, History, Open templates folder, Open printed labels folder and Settings. In the editor it also has <b>Save</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) and <b>Save as…</b>, which saves the current design, unsaved edits included, as a new template and leaves the original as it was. The header shows <b>Back to templates</b>, <b>Print</b>, and an <i>Unsaved</i> marker.</p>
+    </section>
+
+    <section id="tools">
+      <h2>Editor tools</h2>
+      <table>
+        <tr><th>Tool</th><th>Key</th><th>How</th></tr>
+        <tr><td>Text</td><td><kbd>T</kbd></td><td>Click on the label</td></tr>
+        <tr><td>Line</td><td><kbd>L</kbd></td><td>Drag</td></tr>
+        <tr><td>Rectangle</td><td><kbd>R</kbd></td><td>Drag</td></tr>
+        <tr><td>Ellipse</td><td><kbd>E</kbd></td><td>Drag</td></tr>
+        <tr><td>Pen (Bézier)</td><td><kbd>P</kbd></td><td>Click for a corner, click-and-drag for a smooth anchor, click the first anchor to close; <kbd>Enter</kbd>, <kbd>Esc</kbd> or double-click to finish; <kbd>Backspace</kbd> removes the last anchor</td></tr>
+        <tr><td>Move</td><td><kbd>V</kbd></td><td>Select, move and resize</td></tr>
+        <tr><td>Image</td><td><kbd>I</kbd></td><td>Click on the label</td></tr>
+        <tr><td>Barcode</td><td><kbd>B</kbd></td><td>Click on the label</td></tr>
+      </table>
+      <p>The properties panel has tabs: <b>Source / Style / Position</b> for text and barcodes, <b>Style / Position</b> for shapes, and <b>Image / Position</b> for images. With nothing selected it shows the label settings and a list of objects.</p>
+      <h3>Editing paths</h3>
+      <p>Drag anchors and handles. <kbd>Alt</kbd>-drag a handle to break its symmetry, double-click an anchor to switch between corner and smooth, and <kbd>Delete</kbd> removes the selected anchor. Closed paths can be filled.</p>
+      <h3>Text boxes</h3>
+      <p>A text box grows with its text until you set a width or height (or drag a handle). After that it keeps its size and the text wraps inside it. Tick <i>Auto-size</i> to go back.</p>
+    </section>
+
+    <section id="shortcuts">
+      <h2>Keyboard shortcuts</h2>
+      <div class="table-wrap">
+      <table>
+        <tr><th>Keys</th><th>Action</th></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Save</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Undo / redo</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Duplicate</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd></td><td>Select all</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>G</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd></td><td>Group / ungroup</td></tr>
+        <tr><td><kbd>Delete</kbd></td><td>Remove the selection</td></tr>
+        <tr><td>Arrow keys</td><td>Nudge (hold <kbd>Shift</kbd> for a bigger step)</td></tr>
+        <tr><td><kbd>Alt</kbd> while dragging</td><td>Move without snapping</td></tr>
+        <tr><td><kbd>T</kbd> <kbd>L</kbd> <kbd>R</kbd> <kbd>E</kbd> <kbd>P</kbd> <kbd>V</kbd> <kbd>I</kbd> <kbd>B</kbd></td><td>Tools</td></tr>
+      </table>
+      </div>
+    </section>
+
+    <section id="selecting">
+      <h2>Selecting, aligning, grouping</h2>
+      <ul>
+        <li><b>Selecting:</b> with the Move tool, drag on empty space to select an area. <kbd>Shift</kbd>- or <kbd>Ctrl</kbd>-click adds or removes objects. With several selected you can style them together, for example setting the font size of several texts at once.</li>
+        <li><b>Scaling:</b> resizing a selection from a corner scales everything proportionally, font sizes included, in one undo step.</li>
+        <li><b>Aligning:</b> the bar at the top of the canvas aligns left, centre, right, top, middle or bottom, and distributes three or more objects. One object aligns to the label; several align to each other, or to the label with <i>to label</i> ticked.</li>
+        <li><b>Grouping:</b> clicking a member selects the whole group, which then moves, resizes, aligns and styles as one. Double-click a member to edit only that object. Groups only exist in the editor and don't change printing.</li>
+        <li><b>Smart guides:</b> dragging snaps to the label's edges and centre and to other objects, with pink guide lines.</li>
+      </ul>
+    </section>
+
+    <section id="sources">
+      <h2>Data sources</h2>
+      <p>Text and barcodes, and each GS1 Application Identifier, get their value from a source:</p>
+      <table>
+        <tr><th>Source</th><th>Value</th></tr>
+        <tr><td>Fixed Data</td><td>The same text on every label.</td></tr>
+        <tr><td>Linked Data</td><td>From Excel: <code>Table1[Column]</code>, <code>Sheet1!B</code>, <code>B:B</code>, <code>A1</code> or a named range. <b>Use selected cell / column</b> fills it in from your selection. Values are read as Excel <i>displays</i> them.</td></tr>
+        <tr><td>Counter</td><td>Increments or decrements by a step from an initial value, with optional leading zeros. Each copy of a label gets its own number.</td></tr>
+        <tr><td>Date</td><td>The print date in a chosen format, plus or minus a number of days.</td></tr>
+        <tr><td>Typed when printing</td><td>The print dialog asks a question and uses the answer on every label of that print, with an optional starting value. Fields asking the same question share one answer.</td></tr>
+      </table>
+      <p>Text can have <b>Prefix text</b> printed before the value, such as <code>Delivery Date: </code>. Linked fields preview the Excel row your cursor is on.</p>
+      <h3>Date format tokens</h3>
+      <p><code>yyyy</code> year, <code>yy</code> 2-digit year, <code>MM</code>/<code>M</code> month, <code>MMM</code> short month name, <code>dd</code>/<code>d</code> day, <code>HH</code> hour, <code>mm</code> minute. For example <code>dd/MM/yyyy</code>, <code>dd MMM yyyy</code> or <code>yyMMdd</code>.</p>
+    </section>
+
+    <section id="barcode-types">
+      <h2>Barcode types</h2>
+      <table>
+        <tr><th>Group</th><th>Types</th></tr>
+        <tr><td>GS1 linear</td><td>GS1-128; GS1 DataBar Omni, Truncated, Stacked, Stacked Omni, Limited, Expanded, Expanded Stacked</td></tr>
+        <tr><td>GS1 2D</td><td>GS1 DataMatrix, GS1 QR, GS1 Digital Link (QR and DataMatrix), GS1 DotCode</td></tr>
+        <tr><td>Retail</td><td>EAN-13, EAN-8, UPC-A, UPC-E, ITF-14</td></tr>
+        <tr><td>Other</td><td>Code 128, Code 39, QR, Data Matrix, PDF417</td></tr>
+      </table>
+      <ul>
+        <li>GS1 symbols are built from Application Identifiers. Each AI has its own data source and an optional fixed prefix, such as a company prefix for SSCC serials.</li>
+        <li>Check digits are added automatically. Each AI is checked for length, character set and valid dates, and the whole symbol is linted against the GS1 rules.</li>
+        <li>The Style tab shows the X-dimension (bar width) at 203 and 300 dpi next to the GS1 minimum.</li>
+      </ul>
+    </section>
+
+    <section id="printing">
+      <h2>Printing</h2>
+      <ul>
+        <li><b>Rows to print:</b> the active row, the selected rows, or every row of a table. Each row is one label.</li>
+        <li><b>Copies per label:</b> if the label has a counter, every copy is printed as its own label with the next number (2 rows × 3 copies = labels 1–6). Otherwise the printer repeats the label.</li>
+        <li><b>Printers:</b> ZPL is sent as RAW data to a Windows printer queue, or to <code>tcp://printer-ip:9100</code>.</li>
+        <li><b>Copy ZPL</b> puts the generated code on the clipboard.</li>
+      </ul>
+      <h3>Native vs. graphic output</h3>
+      <p>Anything the printer can draw itself is sent as native ZPL: text in <i>Zebra 0 (printer font)</i>; boxes, lines and ellipses; and Code 128/39, GS1-128, EAN-13, UPC-A, QR and Data Matrix barcodes. Everything else is converted to a 1-bit graphic at the printer's resolution, so it prints exactly as it looks in the editor. Graphic barcodes use whole dots per module, so they scan as well as native ones.</p>
+      <p>Printing stops with a message if a barcode box is too narrow for its data at the chosen resolution.</p>
+      <h3>PDF</h3>
+      <p>The print dialog's <b>PDF file</b> tab saves one page per label, 1-bit at 203/300/600 dpi as the label printer would print it, to <code>Templates\PDF\</code>.</p>
+    </section>
+
+    <section id="printed-labels">
+      <h2>Printed labels</h2>
+      <p>Every print and every PDF also saves an editable <code>.nlbl</code> per label with that row's data:</p>
+      <pre><code>Printed Labels\{year}\{Month}\{date} {name} - {your text}.nlbl</code></pre>
+      <ul>
+        <li>The date follows the <b>Date format</b> setting, with dots in place of slashes (<code>30.11.2026</code> for UK, <code>11.30.2026</code> for US, <code>2026-11-30</code> for ISO).</li>
+        <li><b>Name files by</b> is any Excel table column, or one of the label's own fields as printed. It defaults to a product-like column. <b>Add to name</b> is free text. Both are remembered per template.</li>
+        <li>Existing names get “ (2)”, “ (3)”… Characters Windows doesn't allow in file names become <code>_</code>.</li>
+        <li>The folder defaults to <code>Documents\PrintFlow\Printed Labels</code>.</li>
+      </ul>
+    </section>
+
+    <section id="history">
+      <h2>History</h2>
+      <h3>Column types</h3>
+      <table>
+        <tr><th>Type</th><th>Value</th></tr>
+        <tr><td>Label data</td><td>A value from the label. Matched by name to a label object, then to an Excel table column; each template can pick a different field.</td></tr>
+        <tr><td>Printed at / Print date / Print time</td><td>When it was printed, in the <b>Date format</b> setting</td></tr>
+        <tr><td>Template, Printer, Copies, Windows user</td><td>From the print</td></tr>
+        <tr><td>Reprint</td><td>“Reprint” for reprinted labels</td></tr>
+        <tr><td>Text, Number</td><td>A value each template sets in its label settings, for example a site or line</td></tr>
+      </table>
+      <h3>Excel output</h3>
+      <ul>
+        <li><b>Excel file:</b> each table keeps an <code>.xlsx</code> of its whole history: a full path, a folder (the file is named after the table), or blank for <code>Templates\History\{Name}.xlsx</code>. The history sheet is rewritten after each print and other sheets are kept. If the file is open, PrintFlow catches up on the next print.</li>
+        <li><b>Open workbook:</b> optionally, rows are also added to a table in the workbook you're printing from (default sheet <i>History - Name</i>, table <i>History_Name</i>). <b>Write to this workbook</b> rewrites it with the whole history.</li>
+        <li>Dates are written as real Excel dates, shown in the chosen date format.</li>
+      </ul>
+      <h3>Reprints</h3>
+      <p>Each print stores a snapshot of the template, so reprints use the same design and data even after the template changes or is deleted.</p>
+    </section>
+
+    <section id="nlbl">
+      <h2>ZebraDesigner (.nlbl)</h2>
+      <p>With <i>Save .nlbl template</i> on, every save also writes <code>Name.nlbl</code>, which opens in ZebraDesigner 3, including the free Essentials edition.</p>
+      <ul>
+        <li>Text becomes editable ZebraDesigner text at the same position, font and size. Only fonts installed in Windows are offered, so all three draw the same glyphs.</li>
+        <li>Linked data is filled in from the Excel row your cursor is on when you save.</li>
+        <li>Shapes, paths, images, barcodes and rotated or styled text become positioned pictures.</li>
+        <li>The printer comes from the template's <i>Printer</i> setting, or a Zebra printer matching its resolution. ZebraDesigner clamps labels to the printer's print width.</li>
+        <li>Edits made in ZebraDesigner are kept: PrintFlow never overwrites a label ZebraDesigner has saved. Delete or rename it to export again.</li>
+      </ul>
+    </section>
+
+    <section id="files">
+      <h2>Files &amp; folders</h2>
+      <p>Templates folder (default <code>Documents\PrintFlow\Templates</code>):</p>
+      <div class="table-wrap">
+      <table>
+        <tr><th>File</th><th>What it is</th></tr>
+        <tr><td><code>Name.pflabel.json</code></td><td>The template</td></tr>
+        <tr><td><code>Name.zpl</code></td><td>ZPL export, rewritten on every save (linked data appears as <code>{ref}</code>)</td></tr>
+        <tr><td><code>Name.nlbl</code></td><td>ZebraDesigner label</td></tr>
+        <tr><td><code>PDF/*.pdf</code></td><td>Labels saved as PDF</td></tr>
+        <tr><td><code>Logs/Name.log</code></td><td>Create, save and print log, when <i>Save log files</i> is on</td></tr>
+        <tr><td><code>History/{id}.table.json</code></td><td>A history table's name, columns and Excel target</td></tr>
+        <tr><td><code>History/{id}.records.jsonl</code></td><td>Its records, one printed label per line</td></tr>
+        <tr><td><code>History/snapshots/*.json</code></td><td>Templates as printed, for reprints</td></tr>
+        <tr><td><code>.deleted/</code>, <code>History/.deleted/</code></td><td>Deleted templates and history tables</td></tr>
+      </table>
+      </div>
+      <p>Settings are in <code>%APPDATA%\PrintFlow\settings.json</code>, and startup problems are logged to <code>%LOCALAPPDATA%\PrintFlow\service.log</code>.</p>
+    </section>
+
+    <section id="installer">
+      <h2>What the installer does</h2>
+      <ul>
+        <li>Installs to <code>Program Files\PrintFlow</code>, with .NET bundled, so nothing else is needed.</li>
+        <li>Starts PrintFlow hidden at every Windows sign-in, as that user. It isn't a Windows service, because it needs your printers and Documents folder and opens Excel and Explorer windows.</li>
+        <li>Serves the add-in on <code>https://localhost:5281</code> with a certificate valid only for <code>localhost</code> and trusted only on that PC.</li>
+        <li>Registers the Excel add-in for each user when PrintFlow starts. Restart Excel after installing.</li>
+      </ul>
+      <p>Uninstalling removes the program, the startup entry, the certificate and the current user's add-in registration. Templates, history and settings are kept.</p>
+    </section>
+
+    <section id="tray">
+      <h2>Tray app</h2>
+      <p><code>PrintFlow.Tray.exe</code> starts at sign-in and runs the service. Right-click for Start, Stop, Restart and Open templates folder. Double-click, or open <b>PrintFlow</b> from the Start menu, for the status window: address, uptime, version, add-in and certificate status, templates folder, last problem, and an Open log button. It notifies you if the service stops on its own. <b>Exit</b> asks whether to stop the service too.</p>
+      <p>For scripts:</p>
+      <pre><code>PrintFlow.Tray.exe --start
+PrintFlow.Tray.exe --stop
+PrintFlow.Tray.exe --restart</code></pre>
+    </section>
+
+    <section id="build">
+      <h2>Build from source</h2>
+      <p>You need Node 20+, the .NET 8 SDK and Excel for Windows.</p>
+      <pre><code>addin/    Office add-in: React + TypeScript (Vite), Konva canvas, bwip-js barcodes
+server/   PrintFlow.Server: ASP.NET Core (.NET 8): templates, ZPL, printing, history
+installer/  Inno Setup script and build.ps1</code></pre>
+      <h3>Run in development</h3>
+      <ol>
+        <li>Install dependencies and trust the dev HTTPS certificate:
+          <pre><code>cd addin
+npm install
+npm run certs</code></pre></li>
+        <li>Start the service on <code>http://localhost:5280</code>:
+          <pre><code>dotnet run --project server/PrintFlow.Server</code></pre></li>
+        <li>Start the add-in dev server, then sideload it into Excel:
+          <pre><code>cd addin
+npm run dev
+npm start</code></pre></li>
+      </ol>
+      <p>The UI also runs in a normal browser at <code>https://localhost:3000</code>, with placeholders for Excel data. The development add-in uses its own ID and ports, so it can sit next to an installed copy.</p>
+      <h3>Build the installer</h3>
+      <p>Also needs <a href="https://jrsoftware.org/isinfo.php">Inno Setup 6</a>:</p>
+      <pre><code>powershell -ExecutionPolicy Bypass -File installer/build.ps1 -Version 1.0.1</code></pre>
+      <p>The result is <code>installer/output/PrintFlowSetup-1.0.1.exe</code>.</p>
+      <h3>Contributing</h3>
+      <p>Bug reports and pull requests are welcome on <a href="#" data-link="repo">GitHub</a>. Please describe what you changed and how you tested it with a printer or PDF.</p>
+    </section>
+  </article>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> PrintFlow contributors · Open source</span>
+    <nav>
+      <a href="guide.html">Guide</a>
+      <a href="docs.html">Docs</a>
+      <a href="#" data-link="releases">Releases</a>
+      <a href="#" data-link="repo">GitHub</a>
+      <a href="#" data-link="license">Licence</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=9"></script>
+</body>
+</html>

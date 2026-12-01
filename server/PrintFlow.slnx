@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PrintFlow.Server/PrintFlow.Server.csproj" />
+  <Project Path="PrintFlow.Tray/PrintFlow.Tray.csproj" />
+</Solution>

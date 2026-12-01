@@ -1,0 +1,11 @@
+node_modules/
+addin/dist/
+server/**/bin/
+server/**/obj/
+server/PrintFlow.Server/wwwroot/
+*.tmp
+.vs/
+.logs/
+
+installer/build/
+installer/output/

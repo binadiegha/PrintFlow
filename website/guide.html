@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrintFlow Guide</title>
+  <meta name="description" content="Step-by-step guides for PrintFlow: install it, design your first label, link it to Excel data, add barcodes, print, and use the print history.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/style.css?v=10">
+  <script>try { var t = localStorage.getItem("pf-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="">PrintFlow</a>
+    <button class="icon-button menu-toggle" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav class="nav">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#screenshots">Screenshots</a>
+      <a href="guide.html" aria-current="page">Guide</a>
+      <a href="docs.html">Docs</a>
+      <a href="#" data-link="repo">GitHub</a>
+      <button class="icon-button" data-theme-toggle aria-label="Switch light or dark theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn accent" href="index.html#download">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">Guide</span>
+    <h1>Using PrintFlow</h1>
+    <p>Step-by-step guides, from installing PrintFlow to reprinting last month's labels. For every option and file, see the <a href="docs.html">docs</a>.</p>
+  </div>
+</div>
+
+<div class="wrap docs">
+  <aside class="toc">
+    <details open>
+      <summary>Contents</summary>
+      <h4>Getting started</h4>
+      <a href="#install">Install PrintFlow</a>
+      <a href="#first-template">Your first label</a>
+      <a href="#link-data">Link a label to Excel</a>
+      <h4>Designing</h4>
+      <a href="#barcodes">Add a barcode</a>
+      <a href="#counters">Counters, dates &amp; typed values</a>
+      <h4>Printing</h4>
+      <a href="#print">Print labels</a>
+      <a href="#pdf">Save labels as PDF</a>
+      <a href="#printed-copies">Printed label copies</a>
+      <h4>History</h4>
+      <a href="#history">Record every print</a>
+      <a href="#reprint">Reprint labels</a>
+      <h4>More</h4>
+      <a href="#settings">Settings</a>
+      <a href="#tray">The tray icon</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+      <a href="#uninstall">Uninstall</a>
+    </details>
+  </aside>
+
+  <article class="prose">
+    <section id="install">
+      <h2>Install PrintFlow</h2>
+      <ol>
+        <li><a href="#" data-link="releases">Download the latest installer</a> (<code>PrintFlowSetup-<span data-version>1.0.1</span>.exe</code>).</li>
+        <li>Run it and accept the administrator prompt. If Windows SmartScreen warns you, choose <b>More info → Run anyway</b>.</li>
+        <li>When it finishes, <b>close Excel completely</b> and open it again.</li>
+        <li>On the <b>Home</b> tab you'll find a <b>PrintFlow</b> group with <b>Label Designer</b>. Click it to open the task pane.</li>
+      </ol>
+      <p>The installer puts PrintFlow in <code>Program Files\PrintFlow</code> and starts it every time you sign in to Windows. A green dot in the system tray means it's running.</p>
+      <div class="callout"><p><b>Why a certificate?</b> Excel only loads add-ins over HTTPS, so the installer creates a certificate for <code>localhost</code> that only this PC trusts. Nothing is sent over the internet.</p></div>
+      <figure class="excel-frame">
+        <div class="excel-bar"><b>X</b> Home tab <span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="shot-img">
+          <img src="assets/screenshots/ribbon.png" alt="The PrintFlow group with the Label Designer button on Excel's Home tab" loading="lazy">
+          <div class="shot-placeholder" aria-hidden="true"><div class="sheet"></div><div class="pane"><i></i><i></i><i></i><i></i><i></i><i class="btn-ph"></i></div><span class="note">screenshots/ribbon.png</span></div>
+        </div>
+      </figure>
+    </section>
+
+    <section id="first-template">
+      <h2>Design your first label</h2>
+      <ol>
+        <li>In the task pane, click <b>Create Template</b> (or the <b>+</b> button), or use <b>☰ → New template</b>.</li>
+        <li>Enter a <b>Template Title</b> and set the label's width and height in centimetres, matching your label roll.</li>
+        <li>Click <b>Create</b>. The editor opens with an empty label.</li>
+        <li>Pick the <b>Text</b> tool (<kbd>T</kbd>) and click on the label to add text. Type it in the <b>Source</b> tab and set the font in <b>Style</b>.</li>
+        <li>Add more: lines (<kbd>L</kbd>), rectangles (<kbd>R</kbd>), ellipses (<kbd>E</kbd>), images (<kbd>I</kbd>) and barcodes (<kbd>B</kbd>).</li>
+        <li>Press <kbd>Ctrl</kbd>+<kbd>S</kbd> to save.</li>
+      </ol>
+      <p>Tools stay active until you pick another one. Use the <b>Move</b> tool (<kbd>V</kbd>) to select, drag and resize. Objects snap to the label's edges and to each other; hold <kbd>Alt</kbd> to move freely.</p>
+      <figure class="excel-frame">
+        <div class="excel-bar"><b>X</b> Label Designer <span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="shot-img">
+          <img src="assets/screenshots/editor.png" alt="The editor with text, a barcode and a logo on a label" loading="lazy">
+          <div class="shot-placeholder" aria-hidden="true"><div class="sheet"></div><div class="pane"><i></i><i></i><i></i><i></i><i></i><i class="btn-ph"></i></div><span class="note">screenshots/editor.png</span></div>
+        </div>
+      </figure>
+    </section>
+
+    <section id="link-data">
+      <h2>Link a label to your Excel data</h2>
+      <p>Linked fields print a different value for every row. They work best with data formatted as an Excel table (<b>Insert → Table</b>).</p>
+      <ol>
+        <li>Select a text or barcode object and open its <b>Source</b> tab.</li>
+        <li>Change <b>Data</b> to <b>Linked Data</b>.</li>
+        <li>In Excel, click any cell in the column you want, then press <b>Use selected cell / column</b>. The source becomes something like <code>Orders[Product]</code>.</li>
+        <li>Click different rows in Excel and the label preview follows your cursor.</li>
+      </ol>
+      <p>You can also type a source yourself:</p>
+      <table>
+        <tr><th>Source</th><th>Means</th></tr>
+        <tr><td><code>Orders[Delivery Date]</code></td><td>A column of the table <i>Orders</i></td></tr>
+        <tr><td><code>Sheet1!B</code> or <code>B:B</code></td><td>Column B of a worksheet</td></tr>
+        <tr><td><code>A1</code></td><td>One cell, the same on every label</td></tr>
+        <tr><td><code>BatchNo</code></td><td>A named range</td></tr>
+      </table>
+      <p>Values are printed exactly as Excel <i>displays</i> them, so format dates and numbers in Excel the way you want them on the label. To print a label like “Delivery Date: 12/11/2026”, add the words as <b>Prefix text</b>.</p>
+      <figure class="excel-frame">
+        <div class="excel-bar"><b>X</b> Orders.xlsx <span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="shot-img">
+          <img src="assets/screenshots/linked-data.png" alt="A text field linked to the Product column, showing the selected row's product" loading="lazy">
+          <div class="shot-placeholder" aria-hidden="true"><div class="sheet"></div><div class="pane"><i></i><i></i><i></i><i></i><i></i><i class="btn-ph"></i></div><span class="note">screenshots/linked-data.png</span></div>
+        </div>
+      </figure>
+    </section>
+
+    <section id="barcodes">
+      <h2>Add a barcode</h2>
+      <ol>
+        <li>Pick the <b>Barcode</b> tool (<kbd>B</kbd>) and click on the label.</li>
+        <li>In <b>Source</b>, choose the type: for example <b>Code 128</b> for internal codes or <b>EAN-13</b> for retail.</li>
+        <li>Set its data like any text field: fixed, linked to a column, a counter or a date.</li>
+        <li>In <b>Style</b>, check the bar width. PrintFlow shows the X-dimension at 203 and 300 dpi next to the GS1 minimum.</li>
+      </ol>
+      <h3>GS1 barcodes (GS1-128, DataBar, GS1 DataMatrix…)</h3>
+      <p>GS1 symbols are made of <b>Application Identifiers</b> (AIs), such as <code>(01)</code> GTIN, <code>(10)</code> batch and <code>(17)</code> expiry date.</p>
+      <ol>
+        <li>Choose a GS1 type and add the AIs you need.</li>
+        <li>Give each AI its own source. A GTIN can be linked to a column, the batch typed when printing and the expiry a date 365 days from today.</li>
+        <li>PrintFlow adds check digits and separators. It flags any value with the wrong length, characters or date before you print.</li>
+      </ol>
+      <div class="callout"><p>For SSCC serial numbers, use a <b>Counter</b> with your company prefix as the AI's fixed prefix.</p></div>
+    </section>
+
+    <section id="counters">
+      <h2>Counters, dates &amp; values typed when printing</h2>
+      <ul>
+        <li><b>Counter</b> counts up or down with a step and leading zeros (<code>0001</code>, <code>0002</code>…). With several copies of a label, each copy gets the next number.</li>
+        <li><b>Date</b> prints today's date in the format you pick, optionally a number of days ahead, for best-before dates for example. New date fields start in the format chosen in <a href="#settings">Settings</a>.</li>
+        <li><b>Typed when printing</b> asks a question in the print dialog, such as “Batch No”, and prints the answer on every label of that print. Fields that ask the same question share one answer.</li>
+      </ul>
+    </section>
+
+    <section id="print">
+      <h2>Print labels</h2>
+      <ol>
+        <li>Click <b>Print</b> in the editor header.</li>
+        <li>Under <b>Rows to print</b>, choose <b>the active row</b>, <b>the selected rows</b> or <b>every row of a table</b>.</li>
+        <li>Pick the printer, the resolution (203, 300 or 600 dpi, matching your printer) and the copies per label.</li>
+        <li>Answer any “typed when printing” questions.</li>
+        <li>Check the preview, which uses the first row's real data, and click <b>Print</b>.</li>
+      </ol>
+      <p>Each row prints one label. Network printers that aren't installed in Windows can be reached with <code>tcp://printer-ip:9100</code>.</p>
+      <p>To check the output without printing, <b>Copy ZPL</b> puts the generated printer code on the clipboard.</p>
+      <figure class="excel-frame">
+        <div class="excel-bar"><b>X</b> Print <span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="shot-img">
+          <img src="assets/screenshots/print-dialog.png" alt="The print dialog with a label preview" loading="lazy">
+          <div class="shot-placeholder" aria-hidden="true"><div class="sheet"></div><div class="pane"><i></i><i></i><i></i><i></i><i></i><i class="btn-ph"></i></div><span class="note">screenshots/print-dialog.png</span></div>
+        </div>
+      </figure>
+    </section>
+
+    <section id="pdf">
+      <h2>Save labels as PDF</h2>
+      <p>No label printer, or want to email a proof? Open the print dialog's <b>PDF file</b> tab. Each label becomes a page, exactly as the label printer would print it. PDFs are saved to <code>Templates\PDF\</code>, and PrintFlow can open the file straight away.</p>
+    </section>
+
+    <section id="printed-copies">
+      <h2>Printed label copies</h2>
+      <p>Every print also saves an editable ZebraDesigner <code>.nlbl</code> of each label with that row's data, organised by year and month:</p>
+      <pre><code>Printed Labels\2026\November\30.11.2026 Organic Oats 1kg - Line 2.nlbl</code></pre>
+      <ul>
+        <li><b>Name files by</b> picks the column or label field that names each file. It's usually the product.</li>
+        <li><b>Add to name</b> adds your own text, such as a line or shift.</li>
+        <li>Untick <b>Save a copy…</b> to skip it for one print.</li>
+      </ul>
+      <p>Open the folder from <b>☰ → Open printed labels folder</b>.</p>
+    </section>
+
+    <section id="history">
+      <h2>Record every print in a history</h2>
+      <ol>
+        <li>Open <b>☰ → History</b> and press <b>+</b> to create a history table.</li>
+        <li>Name it, for example “Raw material labels”, and choose its columns. <b>Printed at</b>, <b>Template</b>, <b>Printer</b>, <b>Copies</b> and <b>Windows user</b> are filled in for you.</li>
+        <li>Add <b>Label data</b> columns for the values you want to keep. <b>Add fields from a template…</b> adds one for every text and barcode on a label.</li>
+        <li>Open your template, click an empty part of the canvas, and choose the table under <b>History</b> in the label settings.</li>
+      </ol>
+      <p>From now on, every label printed or saved as PDF from that template adds a record. Each history table also keeps an Excel file (<b>Open Excel file</b> on the History page). It can add rows to a table in the workbook you're printing from as well.</p>
+      <figure class="excel-frame">
+        <div class="excel-bar"><b>X</b> History <span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="shot-img">
+          <img src="assets/screenshots/history.png" alt="The History page with printed label records" loading="lazy">
+          <div class="shot-placeholder" aria-hidden="true"><div class="sheet"></div><div class="pane"><i></i><i></i><i></i><i></i><i></i><i class="btn-ph"></i></div><span class="note">screenshots/history.png</span></div>
+        </div>
+      </figure>
+    </section>
+
+    <section id="reprint">
+      <h2>Reprint labels</h2>
+      <ol>
+        <li>On the History page, search for the labels, for example by batch or product.</li>
+        <li>Tick the records to reprint and press <b>Reprint</b>.</li>
+        <li>Choose a printer and copies, then print.</li>
+      </ol>
+      <p>Reprints use the same data <i>and the same version of the design</i> as the original, even if the template has since been edited or deleted. Reprints are recorded in the history too, marked “Reprint”.</p>
+    </section>
+
+    <section id="settings">
+      <h2>Settings</h2>
+      <p>Open <b>☰ → Settings</b>.</p>
+      <table>
+        <tr><th>Setting</th><th>What it does</th></tr>
+        <tr><td>Templates folder</td><td>Where templates, PDFs and history live. Point it at a shared drive to share templates with a team.</td></tr>
+        <tr><td>Printed labels folder</td><td>Where copies of printed labels are saved.</td></tr>
+        <tr><td>Date format</td><td>UK (dd/mm/yyyy), US (mm/dd/yyyy), European (dd.mm.yyyy) or ISO (yyyy-mm-dd). Used for dates in the history and its Excel files, and in the names of saved labels and PDFs.</td></tr>
+        <tr><td>Default printer</td><td>The printer selected first in the print dialog, or <i>Ask every time</i>.</td></tr>
+        <tr><td>Default printer resolution</td><td>203, 300 or 600 dpi.</td></tr>
+      </table>
+      <figure class="excel-frame">
+        <div class="excel-bar"><b>X</b> Settings <span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="shot-img">
+          <img src="assets/screenshots/settings.png" alt="The PrintFlow settings screen" loading="lazy">
+          <div class="shot-placeholder" aria-hidden="true"><div class="sheet"></div><div class="pane"><i></i><i></i><i></i><i></i><i></i><i class="btn-ph"></i></div><span class="note">screenshots/settings.png</span></div>
+        </div>
+      </figure>
+    </section>
+
+    <section id="tray">
+      <h2>The tray icon</h2>
+      <p>PrintFlow runs in the background while you're signed in. Its tray icon's dot shows the status:</p>
+      <table>
+        <tr><th>Dot</th><th>Meaning</th></tr>
+        <tr><td>Green</td><td>Running</td></tr>
+        <tr><td>Amber</td><td>Starting</td></tr>
+        <tr><td>Red</td><td>Stopped unexpectedly or not responding</td></tr>
+        <tr><td>Grey</td><td>Stopped by you</td></tr>
+      </table>
+      <p>Right-click it to start, stop or restart PrintFlow. Double-click it, or open <b>PrintFlow</b> from the Start menu, for a status window with the version, the add-in and certificate status, and the log.</p>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>Troubleshooting</h2>
+      <h3>PrintFlow isn't on the Home tab</h3>
+      <p>Close every Excel window, check the tray dot is green, and open Excel again. Office caches add-ins, so a restart is needed after installing or updating.</p>
+      <h3>“The PrintFlow service is out of date” or it can't connect</h3>
+      <p>Right-click the tray icon and choose <b>Restart</b>. If it won't start, the reason is in <code>%LOCALAPPDATA%\PrintFlow\service.log</code>.</p>
+      <h3>A barcode is “too narrow for its data”</h3>
+      <p>Make the barcode box wider, choose a higher resolution, or use a 2D barcode for long data.</p>
+      <h3>The history Excel file didn't update</h3>
+      <p>The file was open in Excel. The history itself is safe: close the file and it catches up on the next print, or press <b>Open Excel file</b> on the History page.</p>
+      <h3>Something else</h3>
+      <p><a href="#" data-link="issues">Open an issue on GitHub</a> with your PrintFlow version (shown in the tray status window) and what happened.</p>
+    </section>
+
+    <section id="uninstall">
+      <h2>Uninstall</h2>
+      <p>Use <b>Settings → Apps</b> in Windows. This removes the program, the startup entry, the certificate and the Excel add-in. Your templates, history and settings are kept.</p>
+    </section>
+  </article>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> PrintFlow contributors · Open source</span>
+    <nav>
+      <a href="guide.html">Guide</a>
+      <a href="docs.html">Docs</a>
+      <a href="#" data-link="releases">Releases</a>
+      <a href="#" data-link="repo">GitHub</a>
+      <a href="#" data-link="license">Licence</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=9"></script>
+</body>
+</html>
