@@ -1,4 +1,4 @@
-# PrintFlow v2: label designer for Excel
+# PrintFlow v1.0.1: label designer for Excel
 
 PrintFlow is an Excel add-in for designing labels, linking them to workbook data and printing them on Zebra printers.
 

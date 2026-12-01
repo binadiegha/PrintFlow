@@ -3,7 +3,7 @@
 // ---- Edit these when you publish ----------------------------------------------------------
 const SITE = {
   /** The GitHub repository the app lives in. */
-  repo: "https://github.com/YOUR-GITHUB-NAME/printflow",
+  repo: "https://github.com/binadiegha/PrintFlow",
   /** Current release, shown next to the download buttons. */
   version: "1.0.1",
   /** Installer size, shown next to the download buttons. */
